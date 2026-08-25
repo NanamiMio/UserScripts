@@ -1,0 +1,72 @@
+.book-filename-container {
+  display: inline-flex;
+  align-items: center;
+  float: right;
+  margin-left: auto;
+  margin-top: 6px;
+  max-width: 65%;
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+  vertical-align: middle;
+}
+
+.book-filename-container:hover,
+.book-filename-container:focus-within {
+  opacity: 1;
+}
+
+.book-filename-input {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: normal;
+  color: inherit;
+  outline: none;
+  font-family: inherit;
+  cursor: text;
+  text-align: right;
+}
+
+.book-filename-measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.book-filename-copy-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.65;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  border-radius: 3px;
+  transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.book-filename-copy-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* 复制成功时的对号状态：颜色鲜明醒目，微放大动效，无任何文字遮挡 */
+.book-filename-copy-btn.copied {
+  opacity: 1;
+  color: #00af89; /* 维基百科官方 Codex 成功绿，纯净高对比度 */
+  transform: scale(1.2);
+}
