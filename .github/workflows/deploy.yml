@@ -1,0 +1,67 @@
+name: Build and Deploy UserScripts
+
+on:
+  push:
+    branches:
+      - master
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Run type check
+        run: pnpm type-check
+
+      - name: Build UserScripts
+        run: pnpm build
+
+      - name: Deploy dist to release branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: release
+          publish_dir: ./dist
+          keep_files: false
+          force_orphan: true
+
+      - name: Trigger Greasy Fork Webhook Sync
+        env:
+          GREASYFORK_WEBHOOK_URLS: ${{ secrets.GREASYFORK_WEBHOOK_URLS || secrets.GREASYFORK_WEBHOOK_URL }}
+        run: |
+          if [ -n "$GREASYFORK_WEBHOOK_URLS" ]; then
+            echo "Triggering Greasy Fork webhook(s)..."
+            for url in $(echo "$GREASYFORK_WEBHOOK_URLS" | tr ',' '\n'); do
+              url=$(echo "$url" | xargs) # trim whitespace
+              if [ -n "$url" ]; then
+                echo "Triggering: ${url%%\?*}..."
+                curl -s -X POST "$url" || echo "Webhook trigger failed for $url"
+              fi
+            done
+          else
+            echo "No GREASYFORK_WEBHOOK_URLS secret configured. Skipping webhook step."
+          fi

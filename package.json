@@ -1,0 +1,22 @@
+{
+  "name": "userscripts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx scripts/dev-runner.ts",
+    "build": "tsc && tsx scripts/build-all.ts",
+    "build:single": "tsc && vite build",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "happy-dom": "^20.11.6",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vite-plugin-monkey": "^5.0.6",
+    "vitest": "^3.0.5"
+  }
+}
